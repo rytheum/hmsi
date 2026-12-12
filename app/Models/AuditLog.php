@@ -43,6 +43,10 @@ class AuditLog extends Model
             'recruitment_applications' => 'Seleksi Calon Anggota',
             'meetings' => 'Rapat',
             'attendances' => 'Absensi',
+            'fund_sources' => 'Sumber Dana',
+            'kas_bills' => 'Tagihan Kas',
+            'kas_payments' => 'Pembayaran Kas',
+            'finance_transactions' => 'Transaksi Keuangan',
             default => ucfirst(str_replace('_', ' ', $this->entity)),
         };
     }

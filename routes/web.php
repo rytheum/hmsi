@@ -4,6 +4,8 @@ use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DivisionController;
+use App\Http\Controllers\FinanceController;
+use App\Http\Controllers\KasController;
 use App\Http\Controllers\MeetingController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PeriodController;
@@ -46,6 +48,26 @@ Route::middleware('auth')->group(function () {
         Route::put('/meetings/{meeting}', [MeetingController::class, 'update'])->name('meetings.update');
         Route::delete('/meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
         Route::post('/meetings/{meeting}/attendances', [MeetingController::class, 'saveAttendances'])->name('meetings.attendances.save');
+    });
+
+    Route::get('/kas', [KasController::class, 'index'])->name('kas.index');
+    Route::post('/kas/{bill}/pay', [KasController::class, 'pay'])->name('kas.pay');
+    Route::middleware('period.role:ketua,wakil,bendahara')->group(function () {
+        Route::post('/kas/generate', [KasController::class, 'generate'])->name('kas.generate');
+        Route::post('/kas/bills', [KasController::class, 'storeBill'])->name('kas.bills.store');
+        Route::put('/kas/bills/{bill}', [KasController::class, 'updateBill'])->name('kas.bills.update');
+        Route::delete('/kas/bills/{bill}', [KasController::class, 'destroyBill'])->name('kas.bills.destroy');
+        Route::post('/kas/payments/{payment}/verify', [KasController::class, 'verify'])->name('kas.payments.verify');
+    });
+
+    Route::get('/finance', [FinanceController::class, 'index'])->name('finance.index');
+    Route::middleware('period.role:ketua,wakil,bendahara')->group(function () {
+        Route::post('/finance/transactions', [FinanceController::class, 'storeTransaction'])->name('finance.transactions.store');
+        Route::put('/finance/transactions/{transaction}', [FinanceController::class, 'updateTransaction'])->name('finance.transactions.update');
+        Route::delete('/finance/transactions/{transaction}', [FinanceController::class, 'destroyTransaction'])->name('finance.transactions.destroy');
+        Route::post('/finance/fund-sources', [FinanceController::class, 'storeFundSource'])->name('finance.fund-sources.store');
+        Route::put('/finance/fund-sources/{fundSource}', [FinanceController::class, 'updateFundSource'])->name('finance.fund-sources.update');
+        Route::delete('/finance/fund-sources/{fundSource}', [FinanceController::class, 'destroyFundSource'])->name('finance.fund-sources.destroy');
     });
 
     Route::get('/periods', [PeriodController::class, 'index'])->name('periods.index');

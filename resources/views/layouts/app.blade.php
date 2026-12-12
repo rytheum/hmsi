@@ -33,6 +33,14 @@
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('meetings.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 Rapat &amp; Absensi
             </a>
+            <a href="{{ route('kas.index') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('kas.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                Kas Anggota
+            </a>
+            <a href="{{ route('finance.index') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('finance.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                Keuangan &amp; Saldo
+            </a>
             <a href="{{ route('divisions.index') }}"
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('divisions.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 Divisi

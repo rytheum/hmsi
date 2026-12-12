@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Enums\MemberRole;
 use App\Models\Division;
+use App\Models\FundSource;
 use App\Models\Member;
 use App\Models\MemberPeriod;
 use App\Models\Period;
@@ -45,6 +46,13 @@ class DatabaseSeeder extends Seeder
             'approval_order',
             Setting::getForPeriod($activePeriod->id, 'approval_order', 'Ketua HMSI, Ketua Pelaksana, BEM FTC, BPM FTC, Kaprodi, Dekan FTC, WR III')
         );
+
+        foreach (FundSource::TYPES as $type => $label) {
+            FundSource::query()->firstOrCreate([
+                'name' => $label,
+                'type' => $type,
+            ]);
+        }
 
         $roster = [
             // BPH

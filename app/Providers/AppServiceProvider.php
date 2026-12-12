@@ -50,5 +50,11 @@ class AppServiceProvider extends ServiceProvider
 
             return $member->hasRoleInPeriod($period, [MemberRole::Ketua, MemberRole::Wakil, MemberRole::Sekretaris]);
         });
+
+        Gate::define('manage-finance', function (Member $member) {
+            $period = app(PeriodContext::class)->current();
+
+            return $member->hasRoleInPeriod($period, [MemberRole::Ketua, MemberRole::Wakil, MemberRole::Bendahara]);
+        });
     }
 }
