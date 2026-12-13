@@ -53,6 +53,22 @@
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('documents.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 Arsip Dokumen
             </a>
+            <a href="{{ route('evaluations.index') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('evaluations.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                Evaluasi SDM
+            </a>
+            <a href="{{ route('feedbacks.index') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('feedbacks.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                Aspirasi &amp; Laporan
+            </a>
+            <a href="{{ route('achievements.index') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('achievements.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                Prestasi Anggota
+            </a>
+            <a href="{{ route('inventory.index') }}"
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('inventory.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                Inventaris
+            </a>
             <a href="{{ route('divisions.index') }}"
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('divisions.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 Divisi

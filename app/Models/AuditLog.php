@@ -59,6 +59,13 @@ class AuditLog extends Model
             'reports' => 'Laporan LPU/LPJ',
             'letters' => 'Persuratan',
             'documents' => 'Arsip Dokumen',
+            'eval_indicators' => 'Indikator Evaluasi',
+            'eval_scores' => 'Nilai Evaluasi',
+            'eval_findings' => 'Temuan Evaluasi',
+            'feedbacks' => 'Aspirasi & Laporan',
+            'achievements' => 'Prestasi Anggota',
+            'inventory_items' => 'Barang Inventaris',
+            'inventory_loans' => 'Peminjaman Inventaris',
             default => ucfirst(str_replace('_', ' ', $this->entity)),
         };
     }

@@ -5,7 +5,10 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\FeedbackAchievementController;
 use App\Http\Controllers\FinanceController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\KasController;
 use App\Http\Controllers\LetterController;
 use App\Http\Controllers\MeetingController;
@@ -104,6 +107,37 @@ Route::middleware('auth')->group(function () {
         Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
         Route::put('/documents/{document}', [DocumentController::class, 'update'])->name('documents.update');
         Route::delete('/documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
+    });
+
+    Route::get('/evaluations', [EvaluationController::class, 'index'])->name('evaluations.index');
+    Route::middleware('period.role:ketua,wakil,sekretaris,koordinator')->group(function () {
+        Route::post('/evaluations/indicators', [EvaluationController::class, 'storeIndicator'])->name('evaluations.indicators.store');
+        Route::delete('/evaluations/indicators/{indicator}', [EvaluationController::class, 'destroyIndicator'])->name('evaluations.indicators.destroy');
+        Route::post('/evaluations/scores', [EvaluationController::class, 'storeScore'])->name('evaluations.scores.store');
+        Route::post('/evaluations/findings', [EvaluationController::class, 'storeFinding'])->name('evaluations.findings.store');
+        Route::patch('/evaluations/findings/{finding}', [EvaluationController::class, 'updateFindingStatus'])->name('evaluations.findings.status');
+    });
+
+    Route::get('/feedbacks', [FeedbackAchievementController::class, 'indexFeedbacks'])->name('feedbacks.index');
+    Route::post('/feedbacks', [FeedbackAchievementController::class, 'storeFeedback'])->name('feedbacks.store');
+    Route::patch('/feedbacks/{feedback}/status', [FeedbackAchievementController::class, 'updateFeedbackStatus'])
+        ->middleware('period.role:ketua,wakil,sekretaris')
+        ->name('feedbacks.status');
+
+    Route::get('/achievements', [FeedbackAchievementController::class, 'indexAchievements'])->name('achievements.index');
+    Route::middleware('period.role:ketua,wakil,sekretaris,koordinator')->group(function () {
+        Route::post('/achievements', [FeedbackAchievementController::class, 'storeAchievement'])->name('achievements.store');
+        Route::delete('/achievements/{achievement}', [FeedbackAchievementController::class, 'destroyAchievement'])->name('achievements.destroy');
+    });
+
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
+    Route::middleware('period.role:ketua,wakil,sekretaris,koordinator')->group(function () {
+        Route::post('/inventory/items', [InventoryController::class, 'storeItem'])->name('inventory.items.store');
+        Route::put('/inventory/items/{item}', [InventoryController::class, 'updateItem'])->name('inventory.items.update');
+        Route::delete('/inventory/items/{item}', [InventoryController::class, 'destroyItem'])->name('inventory.items.destroy');
+        Route::post('/inventory/loans', [InventoryController::class, 'storeLoan'])->name('inventory.loans.store');
+        Route::patch('/inventory/loans/{loan}/return', [InventoryController::class, 'returnLoan'])->name('inventory.loans.return');
+        Route::delete('/inventory/loans/{loan}', [InventoryController::class, 'destroyLoan'])->name('inventory.loans.destroy');
     });
 
     Route::get('/periods', [PeriodController::class, 'index'])->name('periods.index');
