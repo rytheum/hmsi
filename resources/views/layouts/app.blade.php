@@ -10,80 +10,83 @@
 <body class="bg-slate-50 text-slate-800 antialiased">
 <div class="min-h-screen flex">
     <!-- Sidebar -->
-    <aside class="w-64 bg-slate-900 text-slate-100 flex-shrink-0 hidden md:flex flex-col h-screen sticky top-0 overflow-y-auto">
-        <div class="px-6 py-5 border-b border-slate-800">
-            <div class="text-lg font-bold tracking-tight text-white">HMSI Digital</div>
-            <div class="text-xs text-slate-400 mt-0.5">Sistem Informasi Organisasi</div>
+    <aside class="w-64 bg-hmsi-navy text-slate-100 flex-shrink-0 hidden md:flex flex-col h-screen sticky top-0 overflow-y-auto">
+        <div class="px-5 py-4 border-b border-white/10 flex items-center gap-3">
+            <img src="{{ asset('images/hmsi-logo.jpg') }}" alt="HMSI" class="w-10 h-10 rounded-full object-cover bg-white border border-hmsi-gold/60 flex-shrink-0">
+            <div class="min-w-0">
+                <div class="text-base font-bold tracking-tight text-white leading-tight">HMSI Digital</div>
+                <div class="text-[11px] text-hmsi-ice truncate">UKRIDA • Sistem Informasi</div>
+            </div>
         </div>
 
         <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
             <a href="{{ route('dashboard') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('dashboard') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('dashboard') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Dashboard
             </a>
             <a href="{{ route('members.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('members.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('members.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Anggota & Pengurus
             </a>
             <a href="{{ route('recruitments.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('recruitments.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('recruitments.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Seleksi Calon Anggota
             </a>
             <a href="{{ route('meetings.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('meetings.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('meetings.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Rapat &amp; Absensi
             </a>
             <a href="{{ route('kas.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('kas.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('kas.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Kas Anggota
             </a>
             <a href="{{ route('finance.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('finance.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('finance.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Keuangan &amp; Saldo
             </a>
             <a href="{{ route('prokers.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('prokers.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('prokers.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Proker &amp; Squad
             </a>
             <a href="{{ route('letters.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('letters.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('letters.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Persuratan
             </a>
             <a href="{{ route('documents.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('documents.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('documents.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Arsip Dokumen
             </a>
             <a href="{{ route('evaluations.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('evaluations.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('evaluations.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Evaluasi SDM
             </a>
             <a href="{{ route('feedbacks.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('feedbacks.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('feedbacks.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Aspirasi &amp; Laporan
             </a>
             <a href="{{ route('achievements.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('achievements.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('achievements.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Prestasi Anggota
             </a>
             <a href="{{ route('inventory.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('inventory.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('inventory.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Inventaris
             </a>
             <a href="{{ route('divisions.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('divisions.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('divisions.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Divisi
             </a>
             <a href="{{ route('periods.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('periods.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('periods.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Periode Kepengurusan
             </a>
             <a href="{{ route('settings.index') }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('settings.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+               class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('settings.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                 Pengaturan SOP
             </a>
             @can('view-audit-logs')
                 <a href="{{ route('audit-logs.index') }}"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('audit-logs.*') ? 'bg-indigo-600 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('audit-logs.*') ? 'bg-hmsi-gold text-hmsi-navy-dark font-semibold shadow-sm' : 'text-slate-200 hover:bg-hmsi-navy-dark hover:text-white' }}">
                     Audit Log
                 </a>
             @endcan
@@ -132,6 +135,11 @@
                         </select>
                     </form>
                 @endif
+
+                <a href="{{ route('password.edit') }}"
+                   class="text-xs text-hmsi-blue hover:text-hmsi-navy px-3 py-1.5 rounded-lg border border-slate-200 hover:border-hmsi-ice transition font-medium">
+                    Ganti Password
+                </a>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

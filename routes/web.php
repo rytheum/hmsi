@@ -28,6 +28,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/password', [AuthController::class, 'showChangePassword'])->name('password.edit');
+    Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');
     Route::post('/tata-tertib/agree', [AuthController::class, 'agreeTataTertib'])->name('tata-tertib.agree');
     Route::post('/periods/switch', [PeriodController::class, 'switch'])->name('periods.switch');
 

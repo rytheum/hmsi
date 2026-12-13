@@ -409,4 +409,31 @@ class PhaseZeroTest extends TestCase
         $this->assertDatabaseMissing('member_periods', ['period_id' => $p2027->id, 'member_id' => $nikeisha->id]);
         $this->assertDatabaseHas('member_periods', ['period_id' => $p2026->id, 'member_id' => $nikeisha->id]);
     }
+
+    public function test_member_can_change_password_with_valid_current_password(): void
+    {
+        $member = Member::create([
+            'nim' => '422024005',
+            'name' => 'JOSEVAN',
+            'password' => '422024005',
+        ]);
+
+        $this->actingAs($member)->put('/password', [
+            'current_password' => 'wrong-pass',
+            'password' => 'newpass123',
+            'password_confirmation' => 'newpass123',
+        ])->assertSessionHasErrors('current_password');
+
+        $this->actingAs($member)->put('/password', [
+            'current_password' => '422024005',
+            'password' => 'newpass123',
+            'password_confirmation' => 'newpass123',
+        ])->assertRedirect();
+
+        $this->post('/logout');
+        $this->post('/login', [
+            'login' => '422024005',
+            'password' => 'newpass123',
+        ])->assertRedirect('/dashboard');
+    }
 }

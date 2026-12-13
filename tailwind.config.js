@@ -7,7 +7,17 @@ export default {
         './resources/**/*.js',
     ],
     theme: {
-        extend: {},
+        extend: {
+            colors: {
+                hmsi: {
+                    navy: '#183153',
+                    'navy-dark': '#10223B',
+                    blue: '#0F5499',
+                    ice: '#C8DCE8',
+                    gold: '#F5A623',
+                },
+            },
+        },
     },
     plugins: [],
 };

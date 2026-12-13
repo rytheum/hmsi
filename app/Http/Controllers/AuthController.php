@@ -70,4 +70,31 @@ class AuthController extends Controller
 
         return back()->with('success', 'Persetujuan Tata Tertib HMSI telah dicatat.');
     }
+
+    public function showChangePassword(): View
+    {
+        return view('auth.password');
+    }
+
+    public function updatePassword(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ]);
+
+        $member = $request->user();
+        $member->update(['password' => $data['password']]);
+
+        AuditLog::create([
+            'user_id' => $member->id,
+            'entity' => 'members',
+            'entity_id' => $member->id,
+            'action' => 'updated',
+            'diff' => ['new' => ['password' => 'diperbarui']],
+            'changed_at' => now(),
+        ]);
+
+        return back()->with('success', 'Password berhasil diperbarui.');
+    }
 }
