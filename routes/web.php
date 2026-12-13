@@ -9,6 +9,7 @@ use App\Http\Controllers\KasController;
 use App\Http\Controllers\MeetingController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PeriodController;
+use App\Http\Controllers\ProkerController;
 use App\Http\Controllers\RecruitmentController;
 use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
@@ -68,6 +69,25 @@ Route::middleware('auth')->group(function () {
         Route::post('/finance/fund-sources', [FinanceController::class, 'storeFundSource'])->name('finance.fund-sources.store');
         Route::put('/finance/fund-sources/{fundSource}', [FinanceController::class, 'updateFundSource'])->name('finance.fund-sources.update');
         Route::delete('/finance/fund-sources/{fundSource}', [FinanceController::class, 'destroyFundSource'])->name('finance.fund-sources.destroy');
+    });
+
+    Route::get('/prokers', [ProkerController::class, 'index'])->name('prokers.index');
+    Route::get('/prokers/{proker}', [ProkerController::class, 'show'])->name('prokers.show');
+    Route::middleware('period.role:ketua,wakil,sekretaris,bendahara,koordinator')->group(function () {
+        Route::post('/prokers', [ProkerController::class, 'store'])->name('prokers.store');
+        Route::put('/prokers/{proker}', [ProkerController::class, 'update'])->name('prokers.update');
+        Route::delete('/prokers/{proker}', [ProkerController::class, 'destroy'])->name('prokers.destroy');
+        Route::post('/prokers/{proker}/squad', [ProkerController::class, 'saveSquad'])->name('prokers.squad.save');
+        Route::post('/prokers/{proker}/squad/members', [ProkerController::class, 'addSquadMember'])->name('prokers.squad.members.add');
+        Route::delete('/squad-members/{squadMember}', [ProkerController::class, 'removeSquadMember'])->name('prokers.squad.members.remove');
+        Route::post('/prokers/{proker}/partners', [ProkerController::class, 'attachPartner'])->name('prokers.partners.attach');
+        Route::post('/prokers/{proker}/proposals', [ProkerController::class, 'storeProposal'])->name('prokers.proposals.store');
+        Route::post('/approval-steps/{step}/sign', [ProkerController::class, 'signApprovalStep'])->name('prokers.approval-steps.sign');
+        Route::post('/prokers/{proker}/budget-requests', [ProkerController::class, 'storeBudgetRequest'])->name('prokers.budget-requests.store');
+        Route::post('/budget-requests/{budgetRequest}/items', [ProkerController::class, 'addBudgetItem'])->name('prokers.budget-items.store');
+        Route::delete('/budget-items/{budgetItem}', [ProkerController::class, 'destroyBudgetItem'])->name('prokers.budget-items.destroy');
+        Route::post('/prokers/{proker}/reports', [ProkerController::class, 'storeReport'])->name('prokers.reports.store');
+        Route::patch('/reports/{report}/status', [ProkerController::class, 'updateReportStatus'])->name('prokers.reports.status');
     });
 
     Route::get('/periods', [PeriodController::class, 'index'])->name('periods.index');

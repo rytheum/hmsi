@@ -47,6 +47,16 @@ class AuditLog extends Model
             'kas_bills' => 'Tagihan Kas',
             'kas_payments' => 'Pembayaran Kas',
             'finance_transactions' => 'Transaksi Keuangan',
+            'prokers' => 'Program Kerja',
+            'squads' => 'Kepanitiaan (Squad)',
+            'squad_members' => 'Anggota Squad',
+            'partners' => 'Mitra',
+            'proker_partners' => 'Kemitraan Proker',
+            'proposals' => 'Proposal',
+            'approval_steps' => 'Tahap Persetujuan',
+            'budget_requests' => 'Pengajuan RAB',
+            'budget_items' => 'Rincian RAB',
+            'reports' => 'Laporan LPU/LPJ',
             default => ucfirst(str_replace('_', ' ', $this->entity)),
         };
     }
