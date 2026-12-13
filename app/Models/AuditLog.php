@@ -57,6 +57,8 @@ class AuditLog extends Model
             'budget_requests' => 'Pengajuan RAB',
             'budget_items' => 'Rincian RAB',
             'reports' => 'Laporan LPU/LPJ',
+            'letters' => 'Persuratan',
+            'documents' => 'Arsip Dokumen',
             default => ucfirst(str_replace('_', ' ', $this->entity)),
         };
     }

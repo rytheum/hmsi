@@ -4,8 +4,10 @@ use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DivisionController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\KasController;
+use App\Http\Controllers\LetterController;
 use App\Http\Controllers\MeetingController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PeriodController;
@@ -88,6 +90,20 @@ Route::middleware('auth')->group(function () {
         Route::delete('/budget-items/{budgetItem}', [ProkerController::class, 'destroyBudgetItem'])->name('prokers.budget-items.destroy');
         Route::post('/prokers/{proker}/reports', [ProkerController::class, 'storeReport'])->name('prokers.reports.store');
         Route::patch('/reports/{report}/status', [ProkerController::class, 'updateReportStatus'])->name('prokers.reports.status');
+    });
+
+    Route::get('/letters', [LetterController::class, 'index'])->name('letters.index');
+    Route::middleware('period.role:ketua,wakil,sekretaris,koordinator')->group(function () {
+        Route::post('/letters', [LetterController::class, 'store'])->name('letters.store');
+        Route::put('/letters/{letter}', [LetterController::class, 'update'])->name('letters.update');
+        Route::delete('/letters/{letter}', [LetterController::class, 'destroy'])->name('letters.destroy');
+    });
+
+    Route::get('/documents', [DocumentController::class, 'index'])->name('documents.index');
+    Route::middleware('period.role:ketua,wakil,sekretaris,bendahara,koordinator')->group(function () {
+        Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
+        Route::put('/documents/{document}', [DocumentController::class, 'update'])->name('documents.update');
+        Route::delete('/documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
     });
 
     Route::get('/periods', [PeriodController::class, 'index'])->name('periods.index');
