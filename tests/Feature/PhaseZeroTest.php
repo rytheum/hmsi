@@ -436,4 +436,23 @@ class PhaseZeroTest extends TestCase
             'password' => 'newpass123',
         ])->assertRedirect('/dashboard');
     }
+
+    public function test_security_headers_and_login_rate_limiting_are_active(): void
+    {
+        $response = $this->get('/login');
+        $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+        $response->assertHeader('X-Content-Type-Options', 'nosniff');
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/login', [
+                'login' => '422024005',
+                'password' => 'wrong-password',
+            ])->assertSessionHasErrors('login');
+        }
+
+        $this->post('/login', [
+            'login' => '422024005',
+            'password' => 'wrong-password',
+        ])->assertStatus(429);
+    }
 }

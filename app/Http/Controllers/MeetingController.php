@@ -109,7 +109,12 @@ class MeetingController extends Controller
             'minutes' => ['nullable', 'string'],
         ]);
 
-        $meeting->update($data);
+        $meeting->fill($data);
+        if (! $meeting->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $meeting->save();
 
         return back()->with('success', 'Data rapat dan notulensi berhasil diperbarui.');
     }

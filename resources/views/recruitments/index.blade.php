@@ -58,7 +58,7 @@
 
                         @can('manage-members')
                             @if(!$isArchiveReadOnly)
-                                <form method="POST" action="{{ route('recruitments.destroy', $app) }}" onsubmit="return confirm('Hapus pendaftaran {{ $app->member->name }}?')">
+                                <form method="POST" action="{{ route('recruitments.destroy', $app) }}" data-confirm="Hapus pendaftaran {{ $app->member->name }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="px-3 py-1 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium">

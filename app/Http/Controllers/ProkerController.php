@@ -138,7 +138,7 @@ class ProkerController extends Controller
             'status' => ['required', Rule::in(['rencana', 'berjalan', 'selesai', 'batal'])],
         ]);
 
-        $proker->update([
+        $proker->fill([
             'name' => $data['name'],
             'lead_division_id' => $data['lead_division_id'] ?? null,
             'planned_date' => $data['planned_date'] ?? null,
@@ -150,6 +150,12 @@ class ProkerController extends Controller
             'in_rpk' => (bool) ($data['in_rpk'] ?? false),
             'status' => $data['status'],
         ]);
+
+        if (! $proker->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $proker->save();
 
         return back()->with('success', 'Data Program Kerja berhasil diperbarui.');
     }
@@ -325,6 +331,13 @@ class ProkerController extends Controller
         return back()->with('success', 'Pengajuan RAB berhasil dibuat.');
     }
 
+    public function destroyBudgetRequest(BudgetRequest $budgetRequest): RedirectResponse
+    {
+        $budgetRequest->delete();
+
+        return back();
+    }
+
     public function addBudgetItem(Request $request, BudgetRequest $budgetRequest): RedirectResponse
     {
         $data = $request->validate([
@@ -417,6 +430,13 @@ class ProkerController extends Controller
             }
         });
 
-        return back()->with('success', "Status {$report->type} diperbarui.");
+        return back();
+    }
+
+    public function destroyReport(Report $report): RedirectResponse
+    {
+        $report->delete();
+
+        return back();
     }
 }

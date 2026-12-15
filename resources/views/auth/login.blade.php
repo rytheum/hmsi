@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Masuk - Sistem Digital HMSI UKRIDA</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/hmsi-logo.jpg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/hmsi-logo.jpg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-100 flex items-center justify-center p-4">

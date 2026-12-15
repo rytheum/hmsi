@@ -49,7 +49,7 @@
                                             Jadikan Aktif
                                         </button>
                                     </form>
-                                    <form method="POST" action="{{ route('periods.destroy', $period) }}" onsubmit="return confirm('Hapus periode {{ $period->name }}? Semua data terkait periode ini akan ikut terhapus.')">
+                                    <form method="POST" action="{{ route('periods.destroy', $period) }}" data-confirm="Hapus periode {{ $period->name }}? Semua data terkait periode ini akan ikut terhapus.">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50">

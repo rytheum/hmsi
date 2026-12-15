@@ -52,8 +52,17 @@ class SettingController extends Controller
             'approval_order' => ['required', 'string'],
         ]);
 
+        $changed = false;
         foreach ($data as $key => $value) {
-            Setting::setForPeriod($period->id, $key, (string) $value);
+            $current = Setting::getForPeriod($period->id, $key);
+            if ((string) $current !== (string) $value) {
+                Setting::setForPeriod($period->id, $key, (string) $value);
+                $changed = true;
+            }
+        }
+
+        if (! $changed) {
+            return back()->with('info', 'Tidak ada perubahan data.');
         }
 
         return back()->with('success', 'Pengaturan SOP periode berhasil disimpan.');

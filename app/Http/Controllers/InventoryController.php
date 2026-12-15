@@ -61,7 +61,12 @@ class InventoryController extends Controller
             'condition' => ['required', Rule::in(['baik', 'rusak_ringan', 'rusak_berat'])],
         ]);
 
-        $item->update($data);
+        $item->fill($data);
+        if (! $item->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $item->save();
 
         return back()->with('success', 'Data barang inventaris diperbarui.');
     }

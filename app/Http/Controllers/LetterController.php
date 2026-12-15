@@ -88,7 +88,12 @@ class LetterController extends Controller
             'status' => ['required', Rule::in(['draft', 'diajukan', 'disetujui', 'terbit', 'ditolak'])],
         ]);
 
-        $letter->update($data);
+        $letter->fill($data);
+        if (! $letter->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $letter->save();
 
         return back()->with('success', "Surat {$letter->number} berhasil diperbarui.");
     }

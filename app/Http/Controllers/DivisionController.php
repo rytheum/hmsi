@@ -61,7 +61,12 @@ class DivisionController extends Controller
             ],
         ]);
 
-        $division->update($data);
+        $division->fill($data);
+        if (! $division->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $division->save();
 
         return back()->with('success', 'Nama divisi berhasil diperbarui.');
     }

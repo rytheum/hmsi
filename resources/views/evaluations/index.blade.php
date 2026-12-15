@@ -141,6 +141,14 @@
                                     Eskalasi Tahap Berikutnya
                                 </button>
                             </form>
+                        @elseif($canEval && $f->step_status === 'lapor_ketua')
+                            <form method="POST" action="{{ route('evaluations.findings.destroy', $f) }}" data-confirm="Hapus temuan evaluasi ini?">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="px-2.5 py-1 border border-rose-200 text-rose-600 rounded hover:bg-rose-50 font-medium">
+                                    Hapus
+                                </button>
+                            </form>
                         @endif
                     </div>
                 @empty

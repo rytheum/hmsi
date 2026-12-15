@@ -106,21 +106,34 @@ class MemberController extends Controller
             'status' => ['required', Rule::in(['aktif', 'nonaktif', 'demisioner'])],
         ]);
 
-        DB::transaction(function () use ($data, $memberPeriod) {
-            $memberPeriod->member->update([
+        $changed = false;
+        DB::transaction(function () use ($data, $memberPeriod, &$changed) {
+            $memberPeriod->member->fill([
                 'name' => $data['name'],
                 'phone' => $data['phone'] ?? null,
                 'angkatan' => $data['angkatan'] ?? null,
                 'lkmm1_status' => $data['lkmm1_status'],
             ]);
 
-            $memberPeriod->update([
+            $memberPeriod->fill([
                 'division_id' => $data['division_id'] ?? null,
                 'position' => $data['position'] ?? null,
                 'role' => $data['role'],
                 'status' => $data['status'],
             ]);
+
+            if (! $memberPeriod->member->isDirty() && ! $memberPeriod->isDirty()) {
+                return;
+            }
+
+            $changed = true;
+            $memberPeriod->member->save();
+            $memberPeriod->save();
         });
+
+        if (! $changed) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
 
         return back()->with('success', 'Data anggota dan kepengurusan berhasil diperbarui.');
     }

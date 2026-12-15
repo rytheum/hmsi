@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -21,5 +22,12 @@ class AuditLogController extends Controller
         $entities = AuditLog::query()->select('entity')->distinct()->pluck('entity');
 
         return view('audit-logs.index', compact('logs', 'entities'));
+    }
+
+    public function clear(): RedirectResponse
+    {
+        AuditLog::query()->delete();
+
+        return back()->with('success', 'Seluruh riwayat audit log berhasil dibersihkan.');
     }
 }

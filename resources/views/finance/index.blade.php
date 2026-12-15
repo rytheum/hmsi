@@ -83,7 +83,7 @@
 
                         @can('manage-finance')
                             @if(!$isArchiveReadOnly)
-                                <form method="POST" action="{{ route('finance.transactions.destroy', $trx) }}" onsubmit="return confirm('Hapus transaksi ini?')">
+                                <form method="POST" action="{{ route('finance.transactions.destroy', $trx) }}" data-confirm="Hapus transaksi ini?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="px-3 py-1 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium">
@@ -217,7 +217,7 @@
                                     <span class="font-medium text-slate-800">{{ $src->name }}</span>
                                     <span class="text-slate-400">({{ $src->typeLabel() }})</span>
                                 </div>
-                                <form method="POST" action="{{ route('finance.fund-sources.destroy', $src) }}" onsubmit="return confirm('Hapus sumber dana ini?')">
+                                <form method="POST" action="{{ route('finance.fund-sources.destroy', $src) }}" data-confirm="Hapus sumber dana ini?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-rose-600 hover:text-rose-700">Hapus</button>

@@ -108,10 +108,11 @@ class RecruitmentController extends Controller
             'status' => ['required', Rule::in(['proses', 'diterima', 'ditolak'])],
         ]);
 
-        DB::transaction(function () use ($data, $recruitment) {
+        $changed = false;
+        DB::transaction(function () use ($data, $recruitment, &$changed) {
             $placedDivisionId = $data['placed_division_id'] ?? $recruitment->placed_division_id ?? $data['preferred_division_id'] ?? $recruitment->preferred_division_id;
 
-            $recruitment->update([
+            $recruitment->fill([
                 'preferred_division_id' => $data['preferred_division_id'] ?? $recruitment->preferred_division_id,
                 'placed_division_id' => $data['status'] === 'diterima' ? $placedDivisionId : ($data['placed_division_id'] ?? null),
                 'stage' => $data['stage'],
@@ -119,6 +120,13 @@ class RecruitmentController extends Controller
                 'interview_done' => (bool) ($data['interview_done'] ?? false),
                 'status' => $data['status'],
             ]);
+
+            if (! $recruitment->isDirty()) {
+                return;
+            }
+
+            $changed = true;
+            $recruitment->save();
 
             if ($data['status'] === 'diterima') {
                 MemberPeriod::query()->updateOrCreate(
@@ -135,6 +143,10 @@ class RecruitmentController extends Controller
                 );
             }
         });
+
+        if (! $changed) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
 
         $msg = $data['status'] === 'diterima'
             ? 'Calon anggota diterima dan otomatis ditempatkan sebagai pengurus divisi terpilih.'

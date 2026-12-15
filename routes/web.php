@@ -19,11 +19,26 @@ use App\Http\Controllers\RecruitmentController;
 use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('dashboard'));
+Route::get('/', function () {
+    $activePeriod = \App\Models\Period::active();
+    $divisions = $activePeriod
+        ? \App\Models\Division::query()->where('period_id', $activePeriod->id)->withCount('memberPeriods')->orderBy('name')->get()
+        : collect();
+    $membersCount = $activePeriod
+        ? \App\Models\MemberPeriod::query()->where('period_id', $activePeriod->id)->where('status', 'aktif')->count()
+        : 0;
+    $prokersCount = $activePeriod
+        ? \App\Models\Proker::query()->where('period_id', $activePeriod->id)->count()
+        : 0;
+
+    return view('welcome', compact('activePeriod', 'divisions', 'membersCount', 'prokersCount'));
+})->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:login')
+        ->name('login.attempt');
 });
 
 Route::middleware('auth')->group(function () {
@@ -91,10 +106,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/prokers/{proker}/proposals', [ProkerController::class, 'storeProposal'])->name('prokers.proposals.store');
         Route::post('/approval-steps/{step}/sign', [ProkerController::class, 'signApprovalStep'])->name('prokers.approval-steps.sign');
         Route::post('/prokers/{proker}/budget-requests', [ProkerController::class, 'storeBudgetRequest'])->name('prokers.budget-requests.store');
+        Route::delete('/budget-requests/{budgetRequest}', [ProkerController::class, 'destroyBudgetRequest'])->name('prokers.budget-requests.destroy');
         Route::post('/budget-requests/{budgetRequest}/items', [ProkerController::class, 'addBudgetItem'])->name('prokers.budget-items.store');
         Route::delete('/budget-items/{budgetItem}', [ProkerController::class, 'destroyBudgetItem'])->name('prokers.budget-items.destroy');
         Route::post('/prokers/{proker}/reports', [ProkerController::class, 'storeReport'])->name('prokers.reports.store');
         Route::patch('/reports/{report}/status', [ProkerController::class, 'updateReportStatus'])->name('prokers.reports.status');
+        Route::delete('/reports/{report}', [ProkerController::class, 'destroyReport'])->name('prokers.reports.destroy');
     });
 
     Route::get('/letters', [LetterController::class, 'index'])->name('letters.index');
@@ -118,6 +135,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/evaluations/scores', [EvaluationController::class, 'storeScore'])->name('evaluations.scores.store');
         Route::post('/evaluations/findings', [EvaluationController::class, 'storeFinding'])->name('evaluations.findings.store');
         Route::patch('/evaluations/findings/{finding}', [EvaluationController::class, 'updateFindingStatus'])->name('evaluations.findings.status');
+        Route::delete('/evaluations/findings/{finding}', [EvaluationController::class, 'destroyFinding'])->name('evaluations.findings.destroy');
     });
 
     Route::get('/feedbacks', [FeedbackAchievementController::class, 'indexFeedbacks'])->name('feedbacks.index');
@@ -125,6 +143,9 @@ Route::middleware('auth')->group(function () {
     Route::patch('/feedbacks/{feedback}/status', [FeedbackAchievementController::class, 'updateFeedbackStatus'])
         ->middleware('period.role:ketua,wakil,sekretaris')
         ->name('feedbacks.status');
+    Route::delete('/feedbacks/{feedback}', [FeedbackAchievementController::class, 'destroyFeedback'])
+        ->middleware('period.role:ketua,wakil,sekretaris')
+        ->name('feedbacks.destroy');
 
     Route::get('/achievements', [FeedbackAchievementController::class, 'indexAchievements'])->name('achievements.index');
     Route::middleware('period.role:ketua,wakil,sekretaris,koordinator')->group(function () {
@@ -167,4 +188,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/audit-logs', [AuditLogController::class, 'index'])
         ->middleware('period.role:ketua,wakil,sekretaris')
         ->name('audit-logs.index');
+    Route::delete('/audit-logs/clear', [AuditLogController::class, 'clear'])
+        ->middleware('period.role:ketua,wakil,sekretaris')
+        ->name('audit-logs.clear');
 });

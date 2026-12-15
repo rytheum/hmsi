@@ -73,7 +73,7 @@
                     </div>
                     @can('manage-settings')
                         @if(!$isArchiveReadOnly)
-                            <form method="POST" action="{{ route('settings.destroy', $item) }}" onsubmit="return confirm('Hapus parameter {{ $item->key }}?')">
+                            <form method="POST" action="{{ route('settings.destroy', $item) }}" data-confirm="Hapus parameter {{ $item->key }}?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-rose-600 hover:text-rose-700 font-medium">Hapus</button>

@@ -9,10 +9,10 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_root_redirects_to_dashboard(): void
+    public function test_landing_page_renders_successfully(): void
     {
         $response = $this->get('/');
 
-        $response->assertRedirect('/dashboard');
+        $response->assertOk()->assertSee('HIMPUNAN MAHASISWA');
     }
 }

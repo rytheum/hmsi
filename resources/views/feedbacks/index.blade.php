@@ -22,10 +22,8 @@
                             </span>
                             <span class="text-slate-500">
                                 Pengirim:
-                                @if($fb->is_anonymous && !$canSeeAnonymous)
-                                    <b>Anonim (Dirahasiakan - Pasal 23)</b>
-                                @elseif($fb->is_anonymous)
-                                    <b>Anonim</b> <span class="text-slate-400">({{ $fb->reporter?->name }})</span>
+                                @if($fb->is_anonymous)
+                                    <b>Anonim</b>
                                 @else
                                     <b>{{ $fb->reporter?->name ?? '-' }}</b>
                                 @endif
@@ -36,15 +34,26 @@
                     <p class="text-sm text-slate-700">{{ $fb->content }}</p>
 
                     @if($canManage && !$isArchiveReadOnly)
-                        <form method="POST" action="{{ route('feedbacks.status', $fb) }}" class="flex gap-2 pt-1 text-xs">
-                            @csrf
-                            @method('PATCH')
-                            <select name="status" onchange="this.form.submit()" class="rounded border border-slate-300 px-2 py-1">
-                                @foreach(['baru', 'ditinjau', 'selesai'] as $st)
-                                    <option value="{{ $st }}" @selected($fb->status === $st)>{{ ucfirst($st) }}</option>
-                                @endforeach
-                            </select>
-                        </form>
+                        <div class="flex items-center gap-2 pt-1 text-xs">
+                            <form method="POST" action="{{ route('feedbacks.status', $fb) }}">
+                                @csrf
+                                @method('PATCH')
+                                <select name="status" onchange="this.form.submit()" class="rounded border border-slate-300 px-2 py-1">
+                                    @foreach(['baru', 'ditinjau', 'selesai'] as $st)
+                                        <option value="{{ $st }}" @selected($fb->status === $st)>{{ ucfirst($st) }}</option>
+                                    @endforeach
+                                </select>
+                            </form>
+                            @if($fb->status === 'selesai')
+                                <form method="POST" action="{{ route('feedbacks.destroy', $fb) }}" data-confirm="Hapus aspirasi/laporan ini?">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="px-2.5 py-1 border border-rose-200 text-rose-600 rounded hover:bg-rose-50 font-medium">
+                                        Hapus
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
                     @endif
                 </div>
             @empty

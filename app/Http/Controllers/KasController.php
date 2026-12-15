@@ -144,7 +144,12 @@ class KasController extends Controller
             'status' => ['required', Rule::in(['belum_bayar', 'menunggu_verifikasi', 'lunas'])],
         ]);
 
-        $bill->update($data);
+        $bill->fill($data);
+        if (! $bill->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $bill->save();
 
         return back()->with('success', 'Tagihan kas berhasil diperbarui.');
     }

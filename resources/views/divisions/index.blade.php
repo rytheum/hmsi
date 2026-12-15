@@ -19,7 +19,7 @@
                         </div>
                         @can('manage-periods')
                             @if(!$isArchiveReadOnly)
-                                <form method="POST" action="{{ route('divisions.destroy', $division) }}" onsubmit="return confirm('Hapus divisi {{ $division->name }}?')">
+                                <form method="POST" action="{{ route('divisions.destroy', $division) }}" data-confirm="Hapus divisi {{ $division->name }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="px-3 py-1 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium">

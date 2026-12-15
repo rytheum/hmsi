@@ -44,7 +44,7 @@
                         </a>
                         @can('manage-members')
                             @if(!$isArchiveReadOnly)
-                                <form method="POST" action="{{ route('meetings.destroy', $meeting) }}" onsubmit="return confirm('Hapus rapat ini beserta seluruh data absensinya?')">
+                                <form method="POST" action="{{ route('meetings.destroy', $meeting) }}" data-confirm="Hapus rapat ini beserta seluruh data absensinya?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50">

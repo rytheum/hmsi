@@ -73,7 +73,12 @@ class DocumentController extends Controller
             'proker_id' => ['nullable', 'exists:prokers,id'],
         ]);
 
-        $document->update($data);
+        $document->fill($data);
+        if (! $document->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $document->save();
 
         return back()->with('success', 'Metadata dokumen berhasil diperbarui.');
     }

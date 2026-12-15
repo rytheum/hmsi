@@ -46,7 +46,7 @@
                         </div>
                     </div>
                     @if($canManage)
-                        <form method="POST" action="{{ route('inventory.items.destroy', $item) }}" onsubmit="return confirm('Hapus barang ini?')">
+                        <form method="POST" action="{{ route('inventory.items.destroy', $item) }}" data-confirm="Hapus barang ini?">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="text-rose-600 hover:text-rose-700 font-medium">Hapus</button>

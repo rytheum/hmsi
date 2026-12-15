@@ -222,9 +222,20 @@
 
         @forelse($proker->budgetRequests as $req)
             <div class="border border-slate-200 rounded-lg p-3 space-y-2 text-xs">
-                <div class="flex justify-between font-semibold text-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-semibold text-slate-800">
                     <span>{{ $req->fundSource?->name }}</span>
-                    <span>Total: Rp {{ number_format((float) $req->items->sum('total'), 0, ',', '.') }} ({{ ucfirst($req->status) }})</span>
+                    <div class="flex items-center gap-2">
+                        <span>Total: Rp {{ number_format((float) $req->items->sum('total'), 0, ',', '.') }} ({{ ucfirst($req->status) }})</span>
+                        @if($canEditProker)
+                            <form method="POST" action="{{ route('prokers.budget-requests.destroy', $req) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="px-2 py-0.5 border border-rose-200 text-rose-600 rounded hover:bg-rose-50 font-medium">
+                                    Hapus
+                                </button>
+                            </form>
+                        @endif
+                    </div>
                 </div>
                 @if($canEditProker)
                     <form method="POST" action="{{ route('prokers.budget-items.store', $req) }}" class="grid grid-cols-4 gap-1.5">
@@ -284,15 +295,26 @@
                         <span class="text-slate-500">• Tenggat: {{ $report->due_date?->format('d M Y') ?? '-' }}</span>
                         <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 capitalize ml-1">{{ $report->status }}</span>
                     </div>
-                    @if($canEditProker && $report->status !== 'diarsipkan')
-                        <form method="POST" action="{{ route('prokers.reports.status', $report) }}">
-                            @csrf
-                            @method('PATCH')
-                            <input type="hidden" name="status" value="diarsipkan">
-                            <button type="submit" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-medium">
-                                Arsipkan
-                            </button>
-                        </form>
+                    @if($canEditProker)
+                        <div class="flex items-center gap-2">
+                            @if($report->status !== 'diarsipkan')
+                                <form method="POST" action="{{ route('prokers.reports.status', $report) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="diarsipkan">
+                                    <button type="submit" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-medium">
+                                        Arsipkan
+                                    </button>
+                                </form>
+                            @endif
+                            <form method="POST" action="{{ route('prokers.reports.destroy', $report) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="px-2.5 py-1 border border-rose-200 text-rose-600 rounded hover:bg-rose-50 font-medium">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
                     @endif
                 </div>
             @empty

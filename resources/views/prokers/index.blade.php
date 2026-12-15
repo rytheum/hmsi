@@ -53,7 +53,7 @@
                             Kelola Proker
                         </a>
                         @if(!$isArchiveReadOnly && auth()->user()->hasRoleInPeriod($currentPeriod, [\App\Enums\MemberRole::Ketua, \App\Enums\MemberRole::Wakil, \App\Enums\MemberRole::Sekretaris, \App\Enums\MemberRole::Bendahara, \App\Enums\MemberRole::Koordinator]))
-                            <form method="POST" action="{{ route('prokers.destroy', $proker) }}" onsubmit="return confirm('Hapus proker ini?')">
+                            <form method="POST" action="{{ route('prokers.destroy', $proker) }}" data-confirm="Hapus proker ini?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50">

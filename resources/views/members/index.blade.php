@@ -48,7 +48,7 @@
 
                         @can('manage-members')
                             @if(!$isArchiveReadOnly && $item->member_id !== auth()->id())
-                                <form method="POST" action="{{ route('members.destroy', $item) }}" onsubmit="return confirm('Keluarkan {{ $item->member->name }} dari periode ini?')">
+                                <form method="POST" action="{{ route('members.destroy', $item) }}" data-confirm="Keluarkan {{ $item->member->name }} dari periode ini?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="px-3 py-1 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium">

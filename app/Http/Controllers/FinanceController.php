@@ -108,7 +108,12 @@ class FinanceController extends Controller
             'description' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $transaction->update($data);
+        $transaction->fill($data);
+        if (! $transaction->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $transaction->save();
 
         return back()->with('success', 'Transaksi keuangan berhasil diperbarui.');
     }

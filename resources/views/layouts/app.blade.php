@@ -5,12 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Sistem Digital HMSI')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/hmsi-logo.jpg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/hmsi-logo.jpg') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 <div class="min-h-screen flex">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileMenu()" class="fixed inset-0 bg-slate-900/50 z-30 hidden md:hidden"></div>
+
     <!-- Sidebar -->
-    <aside class="w-64 bg-hmsi-navy text-slate-100 flex-shrink-0 hidden md:flex flex-col h-screen sticky top-0 overflow-y-auto">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 transform -translate-x-full md:translate-x-0 md:sticky md:top-0 transition-transform duration-200 ease-in-out w-64 bg-hmsi-navy text-slate-100 flex-shrink-0 flex flex-col h-screen overflow-y-auto">
         <div class="px-5 py-4 border-b border-white/10 flex items-center gap-3">
             <img src="{{ asset('images/hmsi-logo.jpg') }}" alt="HMSI" class="w-10 h-10 rounded-full object-cover bg-white border border-hmsi-gold/60 flex-shrink-0">
             <div class="min-w-0">
@@ -106,9 +112,15 @@
     <!-- Main Content -->
     <div class="flex-1 flex flex-col min-w-0">
         <!-- Topbar -->
-        <header class="bg-white border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <h1 class="text-lg font-semibold text-slate-900">@yield('header', 'Dashboard')</h1>
+        <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Buka Menu"
+                        class="md:hidden p-2 rounded-lg border border-slate-200 text-hmsi-navy hover:bg-slate-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <h1 class="text-base sm:text-lg font-semibold text-slate-900 truncate">@yield('header', 'Dashboard')</h1>
                 @if($isArchiveReadOnly)
                     <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-amber-100 text-amber-800">
                         Mode Arsip (Read-Only)
@@ -151,7 +163,7 @@
             </div>
         </header>
 
-        <main class="flex-1 p-6 space-y-6">
+        <main class="flex-1 p-4 sm:p-6 space-y-5 sm:space-y-6">
             @if(!auth()->user()->agreed_tata_tertib)
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
@@ -190,5 +202,79 @@
         </main>
     </div>
 </div>
+<script>
+function toggleMobileMenu() {
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    sidebar.classList.toggle('-translate-x-full');
+    backdrop.classList.toggle('hidden');
+}
+
+document.addEventListener('submit', function (e) {
+    const form = e.target;
+    const message = form.getAttribute('data-confirm');
+    if (!message) return;
+
+    e.preventDefault();
+    Swal.fire({
+        title: 'Konfirmasi',
+        text: message,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#183153',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'Ya, Lanjutkan',
+        cancelButtonText: 'Batal',
+        reverseButtons: true,
+    }).then((result) => {
+        if (result.isConfirmed) {
+            form.removeAttribute('data-confirm');
+            form.submit();
+        }
+    });
+});
+
+@if(session('success'))
+Swal.fire({
+    icon: 'success',
+    title: 'Berhasil',
+    text: @json(session('success')),
+    confirmButtonColor: '#183153',
+    timer: 2600,
+    timerProgressBar: true,
+});
+@endif
+
+@if(session('info'))
+Swal.fire({
+    icon: 'info',
+    title: 'Tidak Ada Perubahan',
+    text: @json(session('info')),
+    confirmButtonColor: '#183153',
+    timer: 2500,
+    timerProgressBar: true,
+});
+@endif
+
+@if(session('info'))
+Swal.fire({
+    icon: 'info',
+    title: 'Tidak Ada Perubahan',
+    text: @json(session('info')),
+    confirmButtonColor: '#183153',
+    timer: 2500,
+    timerProgressBar: true,
+});
+@endif
+
+@if($errors->any())
+Swal.fire({
+    icon: 'error',
+    title: 'Gagal',
+    text: @json($errors->first()),
+    confirmButtonColor: '#183153',
+});
+@endif
+</script>
 </body>
 </html>

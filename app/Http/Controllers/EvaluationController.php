@@ -180,4 +180,15 @@ class EvaluationController extends Controller
 
         return back()->with('success', 'Status tindak lanjut temuan diperbarui.');
     }
+
+    public function destroyFinding(EvalFinding $finding): RedirectResponse
+    {
+        if ($finding->step_status !== 'lapor_ketua') {
+            return back()->withErrors(['finding' => 'Hanya temuan yang sudah selesai (Lapor Ketua) yang dapat dihapus.']);
+        }
+
+        $finding->delete();
+
+        return back()->with('success', 'Temuan evaluasi berhasil dihapus.');
+    }
 }

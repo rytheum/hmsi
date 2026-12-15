@@ -60,6 +60,17 @@ class FeedbackAchievementController extends Controller
         return back()->with('success', 'Status aspirasi/laporan diperbarui.');
     }
 
+    public function destroyFeedback(Feedback $feedback): RedirectResponse
+    {
+        if ($feedback->status !== 'selesai') {
+            return back()->withErrors(['feedback' => 'Hanya aspirasi/laporan berstatus selesai yang dapat dihapus.']);
+        }
+
+        $feedback->delete();
+
+        return back()->with('success', 'Aspirasi/laporan berhasil dihapus.');
+    }
+
     public function indexAchievements(PeriodContext $periodContext): View
     {
         $period = $periodContext->current();

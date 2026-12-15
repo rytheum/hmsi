@@ -7,20 +7,31 @@
 <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
     <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <h2 class="font-semibold text-slate-900 text-sm">Riwayat Perubahan Data</h2>
-        <form method="GET" class="flex gap-2">
-            <select name="entity" onchange="this.form.submit()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5">
-                <option value="">Semua Entitas</option>
-                @foreach($entities as $entity)
-                    <option value="{{ $entity }}" @selected(request('entity') === $entity)>{{ $entity }}</option>
-                @endforeach
-            </select>
-            <select name="action" onchange="this.form.submit()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5">
-                <option value="">Semua Aksi</option>
-                @foreach(['created' => 'Tambah', 'updated' => 'Ubah', 'deleted' => 'Hapus', 'login' => 'Login'] as $act => $lbl)
-                    <option value="{{ $act }}" @selected(request('action') === $act)>{{ $lbl }}</option>
-                @endforeach
-            </select>
-        </form>
+        <div class="flex flex-wrap items-center gap-2">
+            <form method="GET" class="flex gap-2">
+                <select name="entity" onchange="this.form.submit()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5">
+                    <option value="">Semua Entitas</option>
+                    @foreach($entities as $entity)
+                        <option value="{{ $entity }}" @selected(request('entity') === $entity)>{{ $entity }}</option>
+                    @endforeach
+                </select>
+                <select name="action" onchange="this.form.submit()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5">
+                    <option value="">Semua Aksi</option>
+                    @foreach(['created' => 'Tambah', 'updated' => 'Ubah', 'deleted' => 'Hapus', 'login' => 'Login'] as $act => $lbl)
+                        <option value="{{ $act }}" @selected(request('action') === $act)>{{ $lbl }}</option>
+                    @endforeach
+                </select>
+            </form>
+            @if($logs->total() > 0)
+                <form method="POST" action="{{ route('audit-logs.clear') }}" data-confirm="Bersihkan seluruh riwayat audit log?">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50">
+                        Bersihkan Log
+                    </button>
+                </form>
+            @endif
+        </div>
     </div>
 
     <div class="overflow-x-auto">

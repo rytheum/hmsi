@@ -78,7 +78,12 @@ class PeriodController extends Controller
             'end_date' => ['required', 'date', 'after:start_date'],
         ]);
 
-        $period->update($data);
+        $period->fill($data);
+        if (! $period->isDirty()) {
+            return back()->with('info', 'Tidak ada perubahan data.');
+        }
+
+        $period->save();
 
         return back()->with('success', "Periode {$period->name} berhasil diperbarui.");
     }

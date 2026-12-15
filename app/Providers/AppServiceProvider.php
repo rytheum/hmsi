@@ -6,7 +6,10 @@ use App\Enums\MemberRole;
 use App\Models\Member;
 use App\Models\Period;
 use App\Support\PeriodContext;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,6 +29,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(191);
+
+        RateLimiter::for('login', function (Request $request) {
+            $login = strtolower((string) $request->input('login'));
+
+            return Limit::perMinute(5)->by($login.'|'.$request->ip());
+        });
 
         Gate::define('manage-periods', function (Member $member) {
             $period = Period::active() ?? app(PeriodContext::class)->current();

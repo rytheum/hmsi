@@ -58,7 +58,7 @@
                         </div>
 
                         @if($canManageLetters)
-                            <form method="POST" action="{{ route('letters.destroy', $letter) }}" onsubmit="return confirm('Hapus surat {{ $letter->number }}?')">
+                            <form method="POST" action="{{ route('letters.destroy', $letter) }}" data-confirm="Hapus surat {{ $letter->number }}?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="px-3 py-1 text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium">
